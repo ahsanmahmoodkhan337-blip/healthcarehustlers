@@ -1,0 +1,21 @@
+.land { min-height: 100vh; background: var(--indigo-deep); color: #fff; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.land .ring { position: absolute; border-radius: 50%; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.land header { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 24px 48px; }
+.land .logo { background: #fff; border-radius: 14px; padding: 8px 14px; display: block; }
+.land .logo img { display: block; width: 180px; height: auto; }
+.land .hero { position: relative; text-align: center; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.land .kicker { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--lime); }
+.land h1 { max-width: 820px; font-family: 'Cinzel', serif; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; font-weight: 700; letter-spacing: .01em; }
+.land .hero p { max-width: 600px; font-size: 17px; line-height: 1.6; color: #C9CCF0; }
+.land .paths { position: relative; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 8px 24px 48px; }
+.path { flex: 1 1 340px; max-width: 540px; background: #fff; color: var(--ink); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(6,8,40,.45); transition: transform .2s ease; }
+.path:hover { transform: translateY(-4px); }
+.path .bar { height: 8px; }
+.path .in { padding: 32px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+.path .icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.path h2 { font-size: 28px; margin-bottom: 6px; }
+.path ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.path li { display: flex; gap: 10px; }
+.path .btn { height: 54px; font-size: 16px; font-weight: 800; flex: 1; min-width: 160px; }
+.land footer { position: relative; margin-top: auto; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 20px 24px 32px; font-size: 13px; color: #B4B8E6; text-align: center; }
+@media (max-width: 600px) { .land header { padding: 16px; } .path .in { padding: 24px; } }

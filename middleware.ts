@@ -7,6 +7,8 @@ export async function middleware(request: NextRequest) {
   if (newDevice) request.cookies.set('hh_device', newDevice);
   let response = NextResponse.next({ request });
 
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  try {
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -23,6 +25,10 @@ export async function middleware(request: NextRequest) {
   );
   // Refreshes the login session if needed.
   await supabase.auth.getUser();
+  } catch (e) {
+    console.error('[middleware] session refresh failed', e);
+  }
+  }
 
   if (newDevice) {
     response.cookies.set('hh_device', newDevice, {
